@@ -11,5 +11,8 @@ src/visualizer/dist/
 src/result.html
 src/visualizer/result.html
 
+# Saved game dumps (replay.py --save)
+games/
+
 # OS
 .DS_Store
