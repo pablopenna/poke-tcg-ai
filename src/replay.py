@@ -20,7 +20,7 @@ logging.disable(logging.INFO)
 
 from kaggle_environments import make
 
-from agent import agent
+from agents.random import agent as random_agent
 
 _CARD_JSON = os.path.join(os.path.dirname(__file__), "..", "card_data.json")
 
@@ -175,7 +175,7 @@ def format_replay(env):
 
 def main():
     env = make("cabt")
-    env.run([agent, agent])
+    env.run([random_agent, random_agent])
     print(format_replay(env))
 
 

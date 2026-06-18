@@ -25,20 +25,20 @@ uv run python src/replay.py        # run a match and print a readable text repla
 uv run python src/replay.py > g.txt  # ...or save the replay to a file
 ```
 
-`main.py` uses relative paths (`../decks/test01.csv`, writes `result.html` to the
-cwd), so it expects to be run from the `src/` directory:
-
-```bash
-cd src && uv run python main.py
-```
+All scripts resolve their data/output paths relative to their own file location, so
+they can be run from the repo root (e.g. `uv run python src/main.py`). They import
+the `agents` package, which only resolves with `src/` on the path — running a script
+by its path (`python src/main.py`) puts `src/` on `sys.path` automatically, so this
+works from anywhere.
 
 There is no test suite, linter, or build step configured yet.
 
 ## Architecture
 
-- `src/agent.py` — the agent. A single function `agent(obs_dict) -> list[int]`
-  that returns a list of option indices to select. Currently a random baseline.
-  This is the main file to develop.
+- `src/agents/` — the agents package, one module per agent. `random.py` exposes
+  `agent(obs_dict) -> list[int]` (the random baseline); add new agents as sibling
+  modules. This is the main place to develop. An agent is a single function that
+  returns a list of option indices to select.
 - `src/main.py` — match harness. Builds the `cabt` environment via
   `kaggle_environments.make("cabt", ...)`, runs two agents against each other with
   `env.run([agent, agent])`, and writes the replay to `result.html` via
@@ -85,9 +85,10 @@ the agent in two distinct modes — the agent function must handle both:
 Reward is `1` win / `-1` loss / `0` draw. Returning an invalid action sets the
 player's status to `INVALID` and forfeits the match.
 
-`src/agent.py` loads its deck from `decks/test01.csv` at import and returns it on
-the deck-submission call; `src/main.py` passes no deck configuration (the engine
-ignores any `decks` config key — the deck only reaches it via the agent's action).
+`src/agents/random.py` loads its deck from `decks/test01.csv` at import and returns
+it on the deck-submission call; `src/main.py` passes no deck configuration (the
+engine ignores any `decks` config key — the deck only reaches it via the agent's
+action).
 
 The authoritative reference for the protocol and game flow is the `cabt`
 environment source under

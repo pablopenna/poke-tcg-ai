@@ -30,7 +30,7 @@ sys.path.insert(0, _SRC)  # so `import agent` resolves from src/
 
 from kaggle_environments import make
 
-from agent import agent
+from agents.random import agent as random_agent
 
 _VIS = os.path.join(_HERE, "dist", "index.html")
 _OUT = os.path.join(_HERE, "result.html")
@@ -73,7 +73,7 @@ def main():
         return
 
     env = make("cabt")
-    env.run([agent, agent])
+    env.run([random_agent, random_agent])
 
     environment = env.toJSON()
     n_players = len(env.steps[0]) if env.steps else 2
