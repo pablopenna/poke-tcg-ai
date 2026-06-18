@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Node / visualizer build
+node_modules/
+src/visualizer/dist/
+
+# Generated renders
+src/result.html
+src/visualizer/result.html
+
+# OS
+.DS_Store
